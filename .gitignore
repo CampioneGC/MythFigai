@@ -1,0 +1,25 @@
+# Dependencies & virtual environments
+node_modules/
+.venv-ocr/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Build outputs & generated artifacts
+dist/
+build/
+scripts/groundtruth.txt
+
+# Local OCR model weights (~180MB, download via server/download_models.py)
+server/models/
+
+# Distribution packages & local docs
+*.zip
+*.pdf
+
+# IDE / local workspace metadata
+.workbuddy/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+           xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+           xsi:type="TaskPaneApp">
+  <Id>8f2c1d64-5b7e-4a39-9c1f-2e6b7d8a4f10</Id>
+  <Version>1.2.0.0</Version>
+  <ProviderName>MythFigai</ProviderName>
+  <DefaultLocale>zh-CN</DefaultLocale>
+  <DisplayName DefaultValue="MythFigai 公式"/>
+  <Description DefaultValue="把 LaTeX 公式和公式图片转换成 Word / PowerPoint 原生可编辑公式"/>
+  <IconUrl DefaultValue="https://localhost:8765/icons/mythfigai-32.png"/>
+  <HighResolutionIconUrl DefaultValue="https://localhost:8765/icons/mythfigai-80.png"/>
+  <SupportUrl DefaultValue="https://localhost:8765/"/>
+  <AppDomains>
+    <AppDomain>https://localhost:8765</AppDomain>
+    <AppDomain>https://127.0.0.1:8765</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Document"/>
+    <Host Name="Presentation"/>
+  </Hosts>
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://localhost:8765/index.html"/>
+  </DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Document">
+        <DesktopFormFactor>
+          <GetStarted>
+            <Title resid="MythFigai.GetStarted.Title"/>
+            <Description resid="MythFigai.GetStarted.Desc"/>
+            <LearnMoreUrl resid="MythFigai.LearnMoreUrl"/>
+          </GetStarted>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <CustomTab id="MythFigai.WordTab">
+              <Group id="MythFigai.WordGroup">
+                <Label resid="MythFigai.GroupLabel"/>
+                <Icon>
+                  <bt:Image size="16" resid="MythFigai.icon16"/>
+                  <bt:Image size="32" resid="MythFigai.icon32"/>
+                  <bt:Image size="80" resid="MythFigai.icon80"/>
+                </Icon>
+                <Control xsi:type="Button" id="MythFigai.WordOpen">
+                  <Label resid="MythFigai.Button.Label"/>
+                  <Supertip>
+                    <Title resid="MythFigai.Button.Label"/>
+                    <Description resid="MythFigai.Button.Tooltip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="MythFigai.icon16"/>
+                    <bt:Image size="32" resid="MythFigai.icon32"/>
+                    <bt:Image size="80" resid="MythFigai.icon80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>MythFigai.Pane</TaskpaneId>
+                    <SourceLocation resid="MythFigai.Taskpane.Url"/>
+                  </Action>
+                </Control>
+              </Group>
+              <Label resid="MythFigai.TabLabel"/>
+            </CustomTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+
+      <Host xsi:type="Presentation">
+        <DesktopFormFactor>
+          <GetStarted>
+            <Title resid="MythFigai.GetStarted.Title"/>
+            <Description resid="MythFigai.GetStarted.Desc"/>
+            <LearnMoreUrl resid="MythFigai.LearnMoreUrl"/>
+          </GetStarted>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <CustomTab id="MythFigai.PptTab">
+              <Group id="MythFigai.PptGroup">
+                <Label resid="MythFigai.GroupLabel"/>
+                <Icon>
+                  <bt:Image size="16" resid="MythFigai.icon16"/>
+                  <bt:Image size="32" resid="MythFigai.icon32"/>
+                  <bt:Image size="80" resid="MythFigai.icon80"/>
+                </Icon>
+                <Control xsi:type="Button" id="MythFigai.PptOpen">
+                  <Label resid="MythFigai.Button.Label"/>
+                  <Supertip>
+                    <Title resid="MythFigai.Button.Label"/>
+                    <Description resid="MythFigai.Button.Tooltip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="MythFigai.icon16"/>
+                    <bt:Image size="32" resid="MythFigai.icon32"/>
+                    <bt:Image size="80" resid="MythFigai.icon80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>MythFigai.Pane</TaskpaneId>
+                    <SourceLocation resid="MythFigai.Taskpane.Url"/>
+                  </Action>
+                </Control>
+              </Group>
+              <Label resid="MythFigai.TabLabel"/>
+            </CustomTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="MythFigai.icon16" DefaultValue="https://localhost:8765/icons/mythfigai-16.png"/>
+        <bt:Image id="MythFigai.icon32" DefaultValue="https://localhost:8765/icons/mythfigai-32.png"/>
+        <bt:Image id="MythFigai.icon80" DefaultValue="https://localhost:8765/icons/mythfigai-80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="MythFigai.LearnMoreUrl" DefaultValue="https://localhost:8765/"/>
+        <bt:Url id="MythFigai.Taskpane.Url" DefaultValue="https://localhost:8765/index.html"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="MythFigai.GetStarted.Title" DefaultValue="MythFigai 公式"/>
+        <bt:String id="MythFigai.TabLabel" DefaultValue="公式"/>
+        <bt:String id="MythFigai.GroupLabel" DefaultValue="MythFigai"/>
+        <bt:String id="MythFigai.Button.Label" DefaultValue="插入公式"/>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="MythFigai.GetStarted.Desc" DefaultValue="点击「插入公式」打开任务窗格：输入 LaTeX 或粘贴公式图片，一键插入可编辑的 Word / PPT 公式。"/>
+        <bt:String id="MythFigai.Button.Tooltip" DefaultValue="打开 MythFigai 任务窗格：LaTeX 转公式、识别公式图片（支持 Word 和 PowerPoint）。"/>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>
